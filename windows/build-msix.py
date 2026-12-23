@@ -119,6 +119,11 @@ def main():
                       rf'\g<1>{VERSION}"', manifest, count=1)
     payload["AppxManifest.xml"] = manifest.encode()
     payload[exe_name] = open(os.path.join(ROOT, "builds", exe_name), "rb").read()
+    helper = os.path.join(ROOT, "builds", "StoreEntitlement.exe")
+    if os.path.exists(helper):
+        payload["StoreEntitlement.exe"] = open(helper, "rb").read()
+    else:
+        print("WARNING: builds/StoreEntitlement.exe missing (compile windows/store-helper on Windows) - Premium Buy will be unavailable in this package")
     # Unsigned package: drop the signature content-type declarations.
     content_types = "\r\n".join(
         line for line in content_types.split("\r\n")

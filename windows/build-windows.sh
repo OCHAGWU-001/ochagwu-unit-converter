@@ -6,6 +6,7 @@ mkdir -p resources/icons
 cp "$ROOT/index.html" resources/index.html
 cp "$ROOT/style.css" resources/style.css
 cp "$ROOT/app.js" resources/app.js
+cp "$ROOT/premium.js" resources/premium.js
 cp "$ROOT/seasonal.js" resources/seasonal.js
 cp "$ROOT/converter-core.js" resources/converter-core.js
 cp "$ROOT/android/res/mipmap-xxxhdpi/ic_launcher.png" resources/icons/appIcon.png

@@ -64,7 +64,8 @@ function update(record) {
   if (record) {
     const entry = $('formula').textContent;
     if (history[0] !== entry) {
-      history = [entry, ...history].slice(0, 8);
+      const pass = (() => { try { return (JSON.parse(localStorage.getItem('ochagwu_reward_pass') || '{}').until || 0) > Date.now(); } catch (e) { return false; } })();
+      history = [entry, ...history].slice(0, pass ? 50 : 8); // rewarded Pro Pass = longer history
       localStorage.setItem('ouc-history', JSON.stringify(history));
     }
     renderHistory();
@@ -84,6 +85,7 @@ $('copyBtn').onclick = async () => {
   try { await navigator.clipboard.writeText($('formula').textContent); $('copyBtn').textContent = '✅ Copied'; }
   catch (e) { $('copyBtn').textContent = 'Copy unavailable'; }
   setTimeout(() => { $('copyBtn').textContent = '📋 Copy result'; }, 1600);
+  if (window.OchagwuAds) window.OchagwuAds.naturalBreak(); // sparse interstitial, free only
 };
 $('clearBtn').onclick = () => { history = []; localStorage.removeItem('ouc-history'); renderHistory(); };
 $('saveRateBtn').onclick = () => {

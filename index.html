@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OCHAGWU Unit Converter</title>
+<meta name="description" content="Fast offline unit and currency converter by Isaac Ochagwu Ijachi. No accounts, no ads, no tracking.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo" aria-hidden="true">⇄</span>
+    <div><h1>OCHAGWU Unit Converter</h1><p>Offline · No ads · No tracking</p></div>
+  </div>
+  <button id="themeBtn" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+</header>
+<main>
+  <nav id="chips" aria-label="Conversion category"></nav>
+
+  <section class="card" aria-label="Converter">
+    <label class="field"><span id="fromLabel">From</span>
+      <input id="amount" type="number" inputmode="decimal" value="1" aria-label="Amount to convert">
+      <select id="fromUnit" aria-label="Convert from unit"></select>
+    </label>
+    <button id="swapBtn" class="swap" aria-label="Swap units">⇅ Swap</button>
+    <label class="field"><span>To</span>
+      <output id="result" aria-live="polite">—</output>
+      <select id="toUnit" aria-label="Convert to unit"></select>
+    </label>
+    <p id="formula" class="formula"></p>
+    <div class="row">
+      <button id="copyBtn">📋 Copy result</button>
+      <button id="clearBtn">Clear history</button>
+    </div>
+    <p id="currencyNote" class="note" hidden></p>
+    <div id="rateEditor" hidden>
+      <label>Your rate: 1 USD = <input id="customRate" type="number" inputmode="decimal" min="0" step="any" aria-label="Custom naira per dollar rate"> ₦
+      <button id="saveRateBtn">Save rate</button></label>
+      <p class="note">Saved only on this device. Currency figures are indicative, never live.</p>
+    </div>
+  </section>
+
+  <section class="card" aria-label="All units">
+    <h2 id="allTitle">In every unit</h2>
+    <ul id="allList" class="all"></ul>
+  </section>
+
+  <section class="card" aria-label="History">
+    <h2>Recent</h2>
+    <ul id="history" class="history"></ul>
+  </section>
+</main>
+<footer>Built by <strong>Isaac Ochagwu Ijachi</strong> 🇳🇬 · Works fully offline</footer>
+<script src="converter-core.js"></script>
+<script src="app.js"></script>
+<script src="seasonal.js"></script>
+</body>
+</html>

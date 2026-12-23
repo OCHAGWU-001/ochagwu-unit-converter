@@ -1,0 +1,34 @@
+'use strict';
+const assert = require('node:assert');
+const C = require('../converter-core.js');
+const near = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) <= eps * Math.max(1, Math.abs(b)), `${a} != ${b}`);
+let n = 0; const t = fn => { fn(); n++; };
+
+t(() => near(C.convert('length', 1, 'mi', 'km'), 1.609344));
+t(() => near(C.convert('length', 100, 'cm', 'm'), 1));
+t(() => near(C.convert('mass', 1, 'lb', 'kg'), 0.45359237));
+t(() => near(C.convert('temperature', 100, 'c', 'f'), 212));
+t(() => near(C.convert('temperature', 32, 'f', 'c'), 0));
+t(() => near(C.convert('temperature', 0, 'c', 'k'), 273.15));
+t(() => near(C.convert('area', 1, 'ha', 'm2'), 10000));
+t(() => near(C.convert('volume', 1, 'gal', 'l'), 3.785411784));
+t(() => near(C.convert('speed', 100, 'kmh', 'mph'), 62.1371192237334, 1e-9));
+t(() => near(C.convert('time', 1, 'week', 'h'), 168));
+t(() => near(C.convert('data', 1, 'gib', 'mib'), 1024));
+t(() => near(C.convert('energy', 1, 'kwh', 'j'), 3600000));
+t(() => near(C.convert('pressure', 1, 'atm', 'kpa'), 101.325));
+t(() => near(C.convert('currency', 1, 'usd', 'ngn'), C.CATEGORIES.currency.units.ngn.rate));
+t(() => near(C.convert('currency', 1500, 'ngn', 'usd', { ngn: 1500 }), 1));
+t(() => { const all = C.convertAll('length', 1, 'm'); assert.strictEqual(all.length, 9); });
+t(() => assert.strictEqual(C.formatNumber(0), '0'));
+t(() => assert.throws(() => C.convert('length', 'x', 'm', 'km')));
+t(() => assert.throws(() => C.convert('nope', 1, 'm', 'km')));
+t(() => assert.throws(() => C.convert('currency', 1, 'usd', 'ngn', { ngn: 0 })));
+t(() => { // round-trip every linear category
+  for (const [catId, cat] of Object.entries(C.CATEGORIES)) {
+    const ids = Object.keys(cat.units);
+    const back = C.convert(catId, C.convert(catId, 7.5, ids[0], ids[1]), ids[1], ids[0]);
+    near(back, 7.5, 1e-9);
+  }
+});
+console.log(`All ${n} tests passed.`);

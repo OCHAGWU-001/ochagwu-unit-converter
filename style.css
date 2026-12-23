@@ -1,0 +1,37 @@
+:root{--bg:#eef4ff;--card:#fff;--ink:#10203a;--muted:#5b6b82;--accent:#0b6e4f;--accent2:#f2b705;--line:#d8e2f2}
+body.dark{--bg:#0b1424;--card:#142238;--ink:#eef4ff;--muted:#a9b8cf;--line:#263a5c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.45}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px;max-width:760px;margin:auto}
+.brand{display:flex;gap:12px;align-items:center}.logo{background:var(--accent);color:#fff;font-size:30px;width:56px;height:56px;display:grid;place-items:center;border-radius:16px}
+h1{font-size:22px;margin:0}header p{margin:0;color:var(--muted);font-size:14px}
+main{max-width:760px;margin:auto;padding:0 14px 20px;display:grid;gap:14px}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px}
+#chips button{flex:0 0 auto;min-height:48px;padding:10px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;cursor:pointer}
+#chips button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 4px 18px rgba(16,32,58,.07)}
+.field{display:grid;grid-template-columns:1fr;gap:8px;margin:8px 0}
+.field span{font-weight:700;color:var(--muted)}
+input,select,output{font:inherit;min-height:56px;padding:12px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:100%}
+output{font-size:30px;font-weight:800;color:var(--accent);display:flex;align-items:center;overflow-wrap:anywhere}
+.swap{display:block;margin:6px auto;min-height:48px;padding:10px 22px;border:0;border-radius:999px;background:var(--accent2);color:#1a1400;font:inherit;font-weight:800;cursor:pointer}
+.formula{text-align:center;color:var(--muted);min-height:1.4em}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row button,.icon-btn,#saveRateBtn{min-height:48px;padding:10px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.note{color:var(--muted);font-size:14px}
+.all,.history{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.all li,.history li{display:flex;justify-content:space-between;gap:14px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;min-height:48px;align-items:center}
+.all b{text-align:right;overflow-wrap:anywhere}.history{color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:8px 16px 28px}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+@media(min-width:640px){.field{grid-template-columns:1fr 1fr}.field span{grid-column:1/-1}}
+
+/* Christmas seasonal theme (1-27 Dec, auto-off 28 Dec; see seasonal.js) */
+body.christmas-season{--accent:#d62828;--accent2:#2a9d4f}
+.seasonal-banner{position:relative;z-index:20;text-align:center;font-weight:700;
+  padding:10px 16px;color:#fff;background:linear-gradient(90deg,#14532d,#b91c1c 55%,#14532d);
+  border-bottom:3px solid #f2b705;letter-spacing:.01em}
+.seasonal-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9998}
+.seasonal-snow span{position:absolute;top:-6vh;color:#fff;
+  text-shadow:0 0 4px rgba(90,130,180,.85);animation-name:seasonal-fall;
+  animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+@keyframes seasonal-fall{from{transform:translate3d(0,-6vh,0)}to{transform:translate3d(2vw,108vh,0)}}
+@media (prefers-reduced-motion:reduce){.seasonal-snow{display:none}}

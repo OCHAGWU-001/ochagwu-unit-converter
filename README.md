@@ -44,7 +44,7 @@ node tests/live_smoke.js       # live sources (network, no keys)
 ```
 
 ## Android / Play Store readiness
-- Package `com.isaac.ochagwuunitconverter`, v1.2 (versionCode 3).
+- Package `com.isaac.ochagwuunitconverter`, v1.3 (versionCode 4).
 - targetSdk 36 (Android 16, current Play floor for new submissions),
   minSdk 24, adaptive icon (foreground/background/monochrome),
   INTERNET + ACCESS_NETWORK_STATE permissions only (for live rates),

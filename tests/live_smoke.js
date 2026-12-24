@@ -3,11 +3,11 @@
    Run: node tests/live_smoke.js   (not part of the offline suite) */
 const C = require('../converter-core.js');
 (async () => {
-  const erJson = await (await fetch('https://open.er-api.com/v6/latest/USD')).json();
+  const erJson = await (await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'})).json();
   const er = C.parseErApi(erJson);
   console.log('ExchangeRate-API OK:', Object.keys(er.rates).length, 'rates, NGN', er.rates.NGN, er.updatedUtc);
 
-  const frankJson = await (await fetch('https://api.frankfurter.dev/v2/rates?base=USD')).json();
+  const frankJson = await (await fetch('https://api.frankfurter.dev/v2/rates?base=USD',{cache:'no-store'})).json();
   const frank = C.parseFrankfurter(frankJson);
   console.log('Frankfurter OK:', Object.keys(frank.rates).length, 'fiat rates, NGN', frank.rates.NGN, 'KPW', frank.rates.KPW);
 

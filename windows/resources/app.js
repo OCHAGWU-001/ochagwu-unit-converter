@@ -24,7 +24,7 @@ const defaults = { length:['km','mi'], mass:['kg','lb'], temperature:['c','f'], 
   pressure:['bar','psi'], currency:['USD','NGN'], crypto:['BTC','NGN'] };
 const selected = {}; // category -> [from,to] remembered this session
 
-/* ---------- Live rates state (v1.2) ---------- */
+/* ---------- Live rates state (v1.3) ---------- */
 const CACHE_KEY = 'ouc-rates-cache-v12';
 let fiat = null;        // {rates, sources, updatedAt, erUpdatedUtc, state:'live'|'cached'|'snapshot'}
 let cryptoPrices = null, cryptoUpdatedAt = null;
@@ -50,7 +50,7 @@ function loadCache() {
 }
 function saveCache() {
   try { localStorage.setItem(CACHE_KEY, JSON.stringify({
-    fiat: { rates: fiat.rates, sources: fiat.sources, updatedAt: fiat.updatedAt, erUpdatedUtc: fiat.erUpdatedUtc || null },
+    fiat: { rates: fiat.rates, sources: fiat.sources, updatedAt: fiat.updatedAt, erUpdatedUtc: fiat.erUpdatedUtc || null, frankDate: fiat.frankDate || null },
     cryptoPrices, cryptoUpdatedAt,
     parallel: parallel ? { value: parallel.value, updatedAt: parallel.updatedAt } : null,
   })); } catch (e) { /* storage full/blocked: app still works */ }
@@ -66,7 +66,10 @@ async function fetchJson(url, options) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 15000);
   try {
-    const res = await fetch(url, Object.assign({ signal: ctrl.signal }, options || {}));
+    // cache:'no-store' forces a fresh network response. No cache-buster
+    // query: Frankfurter rejects unknown parameters with HTTP 422.
+    const res = await fetch(url, Object.assign({ signal: ctrl.signal, cache: 'no-store',
+      headers: { 'Cache-Control': 'no-cache' } }, options || {}));
     if (!res.ok) throw new Error('HTTP ' + res.status);
     return await res.json();
   } finally { clearTimeout(timer); }
@@ -81,7 +84,7 @@ async function fetchFiat() {
   if (!er && !frank) throw new Error('fiat sources unavailable');
   const merged = C.mergeFiatRates(er, frank);
   fiat = { rates: merged.rates, sources: merged.sources, updatedAt: Date.now(),
-           erUpdatedUtc: er ? er.updatedUtc : null, state: 'live' };
+           erUpdatedUtc: er ? er.updatedUtc : null, frankDate: merged.dates && merged.dates.NGN ? merged.dates.NGN : null, state: 'live' };
 }
 async function fetchCrypto() {
   const symbols = C.CRYPTO_LIST.filter(c => c.symbol !== 'USDT').map(c => c.symbol + 'USDT');
@@ -111,7 +114,7 @@ async function fetchParallel() {
 }
 async function refreshRates(manual) {
   if (refreshing) return;
-  if (manual && Date.now() - lastRefreshAt < 15000) {
+  if (manual && fiat.state === 'live' && Date.now() - lastRefreshAt < 5000) {
     $('ratesStatus').textContent = 'Just refreshed — please wait a few seconds.';
     return;
   }
@@ -122,25 +125,38 @@ async function refreshRates(manual) {
   if (manual || fiatStale) jobs.push(fetchFiat());
   const results = await Promise.allSettled(jobs);
   const anyOk = results.some(r => r.status === 'fulfilled');
+  const fiatJobIndex = (manual || fiatStale) ? 2 : -1;
+  const fiatFailed = fiatJobIndex >= 0 && results[fiatJobIndex].status === 'rejected';
   if (anyOk) saveCache();
   refreshing = false; if (btn) btn.disabled = false;
   update(false);
-  if (manual && !anyOk) $('ratesStatus').textContent =
-    'Could not reach rate sources — showing ' + (fiat.state === 'snapshot' ? 'offline snapshot' : 'saved rates') + '.';
+  if (manual && fiatFailed) $('ratesStatus').textContent =
+    '⚠ Could not reach live rate sources — showing ' + (fiat.state === 'snapshot' ? 'offline snapshot dated ' + C.CURRENCY_SNAPSHOT_DATE : 'saved rates from ' + fmtTime(fiat.updatedAt)) + '. Tap Refresh to retry.';
 }
 
 function ratesStatusText() {
+  const override = customRates.NGN > 0 ? ' · ⚠ your saved rate ₦' + C.formatNumber(customRates.NGN) + '/$ overrides live USD→NGN (clear it to use live)' : '';
   if (category === 'crypto') {
-    return cryptoPrices
+    return (cryptoPrices
       ? 'Live crypto prices (Binance) · updated ' + fmtTime(cryptoUpdatedAt)
-      : 'Crypto prices unavailable right now — check your connection and tap Refresh.';
+      : 'Crypto prices unavailable right now — check your connection and tap Refresh.') + override;
   }
   const cov = C.fiatCoverage(fiat.rates);
-  if (fiat.state === 'live') return 'Official/market rates (daily) · ' + cov.covered + ' of ' + cov.total +
-    ' currencies · updated ' + fmtTime(fiat.updatedAt);
-  if (fiat.state === 'cached') return 'Offline — saved rates from ' + fmtTime(fiat.updatedAt) +
-    ' · ' + cov.covered + ' of ' + cov.total + ' currencies';
-  return 'Offline — indicative snapshot dated ' + C.CURRENCY_SNAPSHOT_DATE + ' (majors only). Connect and tap Refresh for live rates.';
+  const sourceDate = fiat.erUpdatedUtc || fiat.frankDate || null;
+  if (fiat.state === 'live') return 'Live daily rates (ExchangeRate-API + Frankfurter) · 1 USD = ₦' +
+    C.formatNumber(fiat.rates.NGN) + ' · ' + cov.covered + ' of ' + cov.total +
+    ' currencies · source updated ' + (sourceDate || fmtTime(fiat.updatedAt)) +
+    ' · checked ' + fmtTime(fiat.updatedAt) + override;
+  if (fiat.state === 'cached') {
+    const ageH = fiat.updatedAt ? (Date.now() - fiat.updatedAt) / 3600000 : null;
+    const age = ageH === null ? '' : ageH < 1 ? ' · under 1 hour old' : ageH < 48
+      ? ' · ' + Math.round(ageH) + ' hours old' : ' · ' + Math.round(ageH / 24) + ' days old — STALE';
+    return '⚠ Saved rates — not live · 1 USD = ₦' + C.formatNumber(fiat.rates.NGN) +
+      ' · saved ' + fmtTime(fiat.updatedAt) + age + ' · ' + cov.covered + ' of ' + cov.total +
+      ' currencies · tap Refresh for live' + override;
+  }
+  return '⚠ Offline snapshot dated ' + C.CURRENCY_SNAPSHOT_DATE + ' — not live · 1 USD = ₦' +
+    C.formatNumber(fiat.rates.NGN) + ' · connect and tap Refresh for live rates.' + override;
 }
 
 /* ---------- UI ---------- */

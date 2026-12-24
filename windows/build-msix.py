@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build ochagwu-unit-converter MSIX on Linux, MakeAppx-equivalent container.
 
-Usage: python3 windows/build-msix.py [version]   e.g. 1.2.0.0
+Usage: python3 windows/build-msix.py [version]   e.g. 1.3.0.0
 
 Why hand-rolled: a plain zipfile ZIP_DEFLATED package is NOT a valid MSIX.
 MakeAppx writes:
@@ -12,7 +12,7 @@ MakeAppx writes:
   * AppxBlockMap.xml with each File's LfhSize (local-header size) and each
     compressed Block's Size (compressed segment length; omitted when the
     file is stored), SHA-256 of every uncompressed 64 KiB block.
-This reproduces the Store-accepted v1.2 package entry-for-entry.
+This reproduces the Store-accepted package entry-for-entry.
 Unsigned: Microsoft Store re-signs on submission, so no AppxSignature.p7x
 and no p7x content-type declaration.
 Identity/assets/manifest are reused from the previous builds/*.msix;
@@ -30,7 +30,7 @@ import zipfile
 import zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERSION = sys.argv[1] if len(sys.argv) > 1 else "1.2.0.0"
+VERSION = sys.argv[1] if len(sys.argv) > 1 else "1.3.0.0"
 BLOCK = 65536
 DOS_DATE = 33  # 1980-01-01, as MakeAppx writes; time 0
 

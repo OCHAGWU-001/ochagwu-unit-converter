@@ -1,4 +1,4 @@
-/* OCHAGWU Unit Converter core v1.2 — pure, testable conversion + rates logic.
+/* OCHAGWU Unit Converter core v1.3 — pure, testable conversion + rates logic.
    Author: Isaac Ochagwu Ijachi. Network fetching lives in app.js; this file
    only parses/validates provider payloads and does the maths. Rates are
    never invented: a code with no source rate is "unavailable". */
@@ -212,9 +212,9 @@
   CRYPTO_LIST.forEach(c => { CRYPTO_BY_SYMBOL[c.symbol] = c; });
   // Bundled indicative snapshot (majors only) for first-run offline use.
   // Clearly labelled with its date in the UI; replaced by live/cached rates.
-  const CURRENCY_SNAPSHOT_DATE = '21 December 2026';
-  const SNAPSHOT_RATES_USD = { USD:1, NGN:1450, EUR:0.92, GBP:0.79, GHS:15.5, KES:129,
-    ZAR:18.2, CAD:1.36, AUD:1.52, JPY:155, CNY:7.25, INR:84, AED:3.6725 };
+  const CURRENCY_SNAPSHOT_DATE = '24 December 2026';
+  const SNAPSHOT_RATES_USD = { USD:1, NGN:1398.91711, EUR:0.936496, GBP:0.784152, GHS:12.045815, KES:130.175028,
+    ZAR:17.792883, CAD:1.436984, AUD:1.538821, JPY:161.81486, CNY:6.711443, INR:92.913407, AED:3.6725 };
   function orderedCurrencies() {
     const majors = MAJOR_CURRENCIES.map(c => CURRENCY_BY_CODE[c]).filter(Boolean);
     const rest = ISO_CURRENCIES.filter(c => !MAJOR_CURRENCIES.includes(c.code));

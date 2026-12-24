@@ -2,8 +2,7 @@
 
 By **Isaac Ochagwu Ijachi** 🇳🇬
 
-Fast, fully offline unit + currency converter. No accounts, no ads, no
-tracking, no permissions on Android.
+Fast, fully offline unit + currency converter. No account needed. Free version supported by ads; Premium removes ads and unlocks extras, no permissions on Android.
 
 ## Features
 - 11 categories: length, mass, temperature, area, volume, speed, time,

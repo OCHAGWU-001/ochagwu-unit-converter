@@ -5,6 +5,14 @@ let category = localStorage.getItem('ouc-category') || 'length';
 let customRates = {};
 try { customRates = JSON.parse(localStorage.getItem('ouc-rates') || '{}'); } catch (e) { customRates = {}; }
 let history = [];
+let favourites = [];
+try { favourites = JSON.parse(localStorage.getItem('ouc-favourites') || '[]'); } catch (e) { favourites = []; }
+function isPremium() {
+  var cfg = window.OCHAGWU_PREMIUM_CONFIG || {};
+  if (cfg.separatePremium) return true;
+  try { var e = JSON.parse(localStorage.getItem('ochagwu_entitlement') || 'null');
+    return !!(e && e.premium && Date.now() - (e.checkedAt || 0) < 7 * 24 * 3600 * 1000); } catch (err) { return false; }
+}
 try { history = JSON.parse(localStorage.getItem('ouc-history') || '[]'); } catch (e) { history = []; }
 if (localStorage.getItem('ouc-theme') === 'dark') document.body.classList.add('dark');
 
@@ -65,7 +73,7 @@ function update(record) {
     const entry = $('formula').textContent;
     if (history[0] !== entry) {
       const pass = (() => { try { return (JSON.parse(localStorage.getItem('ochagwu_reward_pass') || '{}').until || 0) > Date.now(); } catch (e) { return false; } })();
-      history = [entry, ...history].slice(0, pass ? 50 : 8); // rewarded Pro Pass = longer history
+      history = [entry, ...history].slice(0, isPremium() ? 200 : (pass ? 50 : 8)); // Premium 200, Pro Pass 50, free 8
       localStorage.setItem('ouc-history', JSON.stringify(history));
     }
     renderHistory();
@@ -73,7 +81,37 @@ function update(record) {
 }
 function renderHistory() {
   $('history').innerHTML = history.length ? '' : '<li>No conversions yet.</li>';
-  history.forEach(h => { const li = document.createElement('li'); li.textContent = h; $('history').appendChild(li); });
+  history.forEach(h => {
+    const li = document.createElement('li');
+    const star = document.createElement('button');
+    const fav = favourites.includes(h);
+    star.textContent = fav ? '⭐' : '☆';
+    star.title = isPremium() ? 'Pin as favourite (Premium)' : 'Favourites are a Premium feature';
+    star.setAttribute('aria-label', star.title);
+    star.onclick = () => {
+      if (!isPremium()) { $('formula').textContent = '⭐ Favourites are Premium — tap Buy Premium below. Nothing charged today.'; return; }
+      favourites = fav ? favourites.filter(f => f !== h) : [h, ...favourites].slice(0, 50);
+      localStorage.setItem('ouc-favourites', JSON.stringify(favourites)); renderHistory();
+    };
+    li.appendChild(star);
+    li.appendChild(document.createTextNode(' ' + h));
+    $('history').appendChild(li);
+  });
+  let bar = document.getElementById('premiumBar');
+  if (!bar) {
+    bar = document.createElement('div'); bar.id = 'premiumBar';
+    const btn = document.createElement('button');
+    btn.textContent = '⬇ Export history CSV (Premium)';
+    btn.onclick = () => {
+      if (!isPremium()) { $('formula').textContent = '⬇ CSV export is Premium — tap Buy Premium below. Nothing charged today.'; return; }
+      const csv = 'conversion\n' + history.map(h => '"' + h.replace(/"/g, '""') + '"').join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'ochagwu-conversions.csv'; a.click(); URL.revokeObjectURL(a.href);
+    };
+    bar.appendChild(btn);
+    $('history').parentNode.appendChild(bar);
+  }
 }
 ['amount', 'fromUnit', 'toUnit'].forEach(id => $(id).addEventListener('input', () => update(false)));
 ['fromUnit', 'toUnit'].forEach(id => $(id).addEventListener('change', () => update(true)));

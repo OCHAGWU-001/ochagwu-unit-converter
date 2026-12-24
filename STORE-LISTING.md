@@ -7,7 +7,7 @@
   One-tap swap, see your value in every unit at once, copy results, and
   keep a private on-device history. Currency uses a clearly labelled
   indicative offline snapshot (not live rates) and lets you save your own
-  naira-per-dollar rate. No accounts, no tracking by the app itself.
+  naira-per-dollar rate. No account needed. The free version shows ads (see privacy policy); Premium removes ads and unlocks extras.
   Built by Isaac Ochagwu Ijachi.
 - Category: Tools. Tags: converter, calculator, offline.
 - Assets: `store/icon-512.png` (512×512), `store/feature-graphic.png`

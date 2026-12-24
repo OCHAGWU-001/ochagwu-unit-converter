@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build ochagwu-unit-converter MSIX on Linux, MakeAppx-equivalent container.
 
-Usage: python3 windows/build-msix.py [version]   e.g. 1.1.0.0
+Usage: python3 windows/build-msix.py [version]   e.g. 1.2.0.0
 
 Why hand-rolled: a plain zipfile ZIP_DEFLATED package is NOT a valid MSIX.
 MakeAppx writes:
@@ -30,7 +30,7 @@ import zipfile
 import zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERSION = sys.argv[1] if len(sys.argv) > 1 else "1.1.0.0"
+VERSION = sys.argv[1] if len(sys.argv) > 1 else "1.2.0.0"
 BLOCK = 65536
 DOS_DATE = 33  # 1980-01-01, as MakeAppx writes; time 0
 

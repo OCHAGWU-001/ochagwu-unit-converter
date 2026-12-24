@@ -35,3 +35,11 @@ body.christmas-season{--accent:#d62828;--accent2:#2a9d4f}
   animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
 @keyframes seasonal-fall{from{transform:translate3d(0,-6vh,0)}to{transform:translate3d(2vw,108vh,0)}}
 @media (prefers-reduced-motion:reduce){.seasonal-snow{display:none}}
+
+/* v1.2 rates UI */
+#ratesBar .row{align-items:center}
+#ratesStatus{flex:1}
+#refreshBtn{min-height:48px;padding:10px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+#refreshBtn:disabled{opacity:.55}
+#nigeriaCard h2{margin-top:0}
+footer .note{max-width:640px;margin:8px auto 0}

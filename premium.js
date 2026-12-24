@@ -18,7 +18,7 @@
   'use strict';
   var HOUSE_APPS = [
     { name: 'OCHAGWU Snake', tag: 'Levels, obstacles & golden fruit', id: '9PLC2J6NTM3C' },
-    { name: 'OCHAGWU Unit Converter', tag: 'Units & currency, offline', id: '9NQMV59XZJN7' },
+    { name: 'OCHAGWU Unit Converter', tag: 'Units, currency & crypto', id: '9NQMV59XZJN7' },
     { name: 'OCHAGWU World Weather', tag: 'Weather for the whole world', id: '9N6C6PBFS28T' },
     { name: 'Naija Weather', tag: 'All 774 LGAs covered', id: '9P0XT0TRJ2WD' },
     { name: 'OCHAGWU Calculus Calculator', tag: 'Step-by-step calculus', id: '9NZSJN27N9CV' },

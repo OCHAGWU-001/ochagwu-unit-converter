@@ -17,17 +17,18 @@ t(() => near(C.convert('time', 1, 'week', 'h'), 168));
 t(() => near(C.convert('data', 1, 'gib', 'mib'), 1024));
 t(() => near(C.convert('energy', 1, 'kwh', 'j'), 3600000));
 t(() => near(C.convert('pressure', 1, 'atm', 'kpa'), 101.325));
-t(() => near(C.convert('currency', 1, 'usd', 'ngn'), C.CATEGORIES.currency.units.ngn.rate));
-t(() => near(C.convert('currency', 1500, 'ngn', 'usd', { ngn: 1500 }), 1));
+t(() => near(C.convert('currency', 1, 'USD', 'NGN'), C.SNAPSHOT_RATES_USD.NGN));
+t(() => near(C.convert('currency', 1500, 'NGN', 'USD', { NGN: 1500 }), 1));
 t(() => { const all = C.convertAll('length', 1, 'm'); assert.strictEqual(all.length, 9); });
 t(() => assert.strictEqual(C.formatNumber(0), '0'));
 t(() => assert.throws(() => C.convert('length', 'x', 'm', 'km')));
 t(() => assert.throws(() => C.convert('nope', 1, 'm', 'km')));
-t(() => assert.throws(() => C.convert('currency', 1, 'usd', 'ngn', { ngn: 0 })));
+t(() => assert.throws(() => C.convert('currency', 1, 'USD', 'XXX', {})));
 t(() => { // round-trip every linear category
   for (const [catId, cat] of Object.entries(C.CATEGORIES)) {
     const ids = Object.keys(cat.units);
-    const back = C.convert(catId, C.convert(catId, 7.5, ids[0], ids[1]), ids[1], ids[0]);
+    const ctx = catId === 'crypto' ? { prices: { BTC: 50000, ETH: 2000 }, fiatRates: { NGN: 1400 } } : undefined;
+    const back = C.convert(catId, C.convert(catId, 7.5, ids[0], ids[1], ctx), ids[1], ids[0], ctx);
     near(back, 7.5, 1e-9);
   }
 });

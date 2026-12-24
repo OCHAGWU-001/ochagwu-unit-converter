@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OCHAGWU Unit Converter</title>
-<meta name="description" content="Fast offline unit and currency converter by Isaac Ochagwu Ijachi. No account needed. Free version supported by ads; Premium removes ads and unlocks extras.">
+<meta name="description" content="Unit, world currency and crypto converter by Isaac Ochagwu Ijachi. Live exchange rates when online, saved rates offline. No account needed. Free version supported by ads; Premium removes ads and unlocks extras.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
   <div class="brand"><span class="logo" aria-hidden="true">⇄</span>
-    <div><h1>OCHAGWU Unit Converter</h1><p>Works offline · Free version has ads · Premium unlocks extras</p></div>
+    <div><h1>OCHAGWU Unit Converter</h1><p>Live rates online · saved rates offline · Free version has ads · Premium unlocks extras</p></div>
   </div>
   <button id="themeBtn" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
 </header>
@@ -18,6 +18,15 @@
   <nav id="chips" aria-label="Conversion category"></nav>
 
   <section class="card" aria-label="Converter">
+    <div id="ratesBar" hidden>
+      <label class="field"><span id="searchLabel">Search</span>
+        <input id="unitSearch" type="search" placeholder="Search currency by name or code…" aria-label="Search currencies or coins">
+      </label>
+      <div class="row">
+        <button id="refreshBtn">🔄 Refresh rates</button>
+        <span id="ratesStatus" class="note" aria-live="polite"></span>
+      </div>
+    </div>
     <label class="field"><span id="fromLabel">From</span>
       <input id="amount" type="number" inputmode="decimal" value="1" aria-label="Amount to convert">
       <select id="fromUnit" aria-label="Convert from unit"></select>
@@ -36,8 +45,14 @@
     <div id="rateEditor" hidden>
       <label>Your rate: 1 USD = <input id="customRate" type="number" inputmode="decimal" min="0" step="any" aria-label="Custom naira per dollar rate"> ₦
       <button id="saveRateBtn">Save rate</button></label>
-      <p class="note">Saved only on this device. Currency figures are indicative, never live.</p>
+      <p class="note">Saved only on this device. Your rate overrides the official USD→NGN rate in conversions.</p>
     </div>
+  </section>
+
+  <section class="card" id="nigeriaCard" aria-label="Nigeria rates" hidden>
+    <h2>🇳🇬 Nigeria: official vs black market</h2>
+    <ul id="nigeriaList" class="all"></ul>
+    <p id="nigeriaNote" class="note"></p>
   </section>
 
   <section class="card" aria-label="All units">
@@ -50,7 +65,10 @@
     <ul id="history" class="history"></ul>
   </section>
 </main>
-<footer>Built by <strong>Isaac Ochagwu Ijachi</strong> 🇳🇬 · Works fully offline</footer>
+<footer>Built by <strong>Isaac Ochagwu Ijachi</strong> 🇳🇬 · v1.2
+  <p class="note">Rates: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a> ·
+  Frankfurter (central banks) · Binance market data · Bybit P2P parallel-market indicator.
+  Rates are for information, not financial advice — confirm before transacting.</p></footer>
 <script src="converter-core.js"></script>
 <script src="app.js"></script>
 <script src="neutralino.js"></script>

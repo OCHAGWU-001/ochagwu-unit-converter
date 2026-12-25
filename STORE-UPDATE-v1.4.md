@@ -1,0 +1,5 @@
+# OCHAGWU Unit Converter v1.4 — Microsoft Store existing-app update (prepared 25 Dec 2026)
+Package: builds/OchagwuUnitConverter_1.4.0.0_x64.msix. Store ID 9NQMV59XZJN7. Includes v1.3 live-rates fixes.
+Ads: free version MG Ads spaces banner 801e0a6d805a42709b10da862bfccb50 / interstitial d402a7e2329b4c6c96739fb71e455a06 / rewarded f2cb875675de48b0ae43bfd693ce9e3d, consent-gated, Premium no ads. AdsJumbo Web SDK live fallback, App ID 1nlg368vxu2a plugged in (windows/android), fill verified 25 Dec 2026: ad.php 320x50 returned event 'loaded' with real advertiser (no ad clicked). APK v1.4 (code 5) + EXE rebuilt. Listing: Contains ads. IARC ads=Yes, IAP Yes.
+What's new: "Live rates refresh fixed with source dates and offline labels. Free version is now supported by reasonable ads (you can turn them off). Premium removes ads and unlocks 200-entry history, favourites and CSV export."
+READY TO SUBMIT existing-app update (Isaac go-ahead): Contains ads, IARC ads=Yes. After Store publish, request AdsJumbo activation. Do not click own ads.

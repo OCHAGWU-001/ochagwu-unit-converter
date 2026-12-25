@@ -425,18 +425,24 @@
     if (!(official > 0) || !(parallel > 0)) return null;
     return { ngn: parallel - official, pct: (parallel - official) / official * 100 };
   }
+  // Fold accents so plain typing finds accented names: "colon" -> Colón,
+  // "sao tome" -> São Tomé, "cordoba" -> Córdoba, "krona" -> Króna.
+  function foldSearch(s) {
+    return String(s || '').trim().toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
   function searchCurrencies(query) {
-    const q = String(query || '').trim().toLowerCase();
+    const q = foldSearch(query);
     const all = orderedCurrencies();
     if (!q) return all;
-    return all.filter(c => c.code.toLowerCase().includes(q) || c.name.toLowerCase().includes(q));
+    return all.filter(c => foldSearch(c.code).includes(q) || foldSearch(c.name).includes(q));
   }
   function searchCrypto(query) {
-    const q = String(query || '').trim().toLowerCase();
+    const q = foldSearch(query);
     const extras = [{ symbol: 'USD', name: 'US dollar' }, { symbol: 'NGN', name: 'Nigerian naira' }];
     const all = CRYPTO_LIST.concat(extras);
     if (!q) return all;
-    return all.filter(c => c.symbol.toLowerCase().includes(q) || c.name.toLowerCase().includes(q));
+    return all.filter(c => foldSearch(c.symbol).includes(q) || foldSearch(c.name).includes(q));
   }
 
   function formatNumber(v) {

@@ -32,4 +32,12 @@ t(() => { // round-trip every linear category
     near(back, 7.5, 1e-9);
   }
 });
+t(() => { // accent-free typing finds accented currency names
+  assert.ok(C.searchCurrencies('colon').some(c => c.code === 'CRC'), 'colon -> CRC');
+  assert.ok(C.searchCurrencies('sao tome').some(c => c.code === 'STN'), 'sao tome -> STN');
+  assert.ok(C.searchCurrencies('cordoba').some(c => c.code === 'NIO'), 'cordoba -> NIO');
+  assert.ok(C.searchCurrencies('krona').some(c => c.code === 'ISK'), 'krona -> ISK');
+  assert.ok(C.searchCurrencies('COLÓN').some(c => c.code === 'CRC'), 'accented query still works');
+  assert.ok(C.searchCurrencies('naira').some(c => c.code === 'NGN'), 'plain search unchanged');
+});
 console.log(`All ${n} tests passed.`);

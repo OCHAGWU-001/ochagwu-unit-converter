@@ -40,4 +40,8 @@ t(() => { // accent-free typing finds accented currency names
   assert.ok(C.searchCurrencies('COLÓN').some(c => c.code === 'CRC'), 'accented query still works');
   assert.ok(C.searchCurrencies('naira').some(c => c.code === 'NGN'), 'plain search unchanged');
 });
+t(() => { // formatNumber promotes at the trillion rounding boundary
+  assert.ok(C.formatNumber(999999999999.9).includes('e'), C.formatNumber(999999999999.9));
+  assert.strictEqual(C.formatNumber(1500), '1,500');
+});
 console.log(`All ${n} tests passed.`);

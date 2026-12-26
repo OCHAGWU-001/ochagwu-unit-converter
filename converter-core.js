@@ -449,7 +449,7 @@
     if (!Number.isFinite(v)) return '—';
     if (v === 0) return '0';
     const a = Math.abs(v);
-    if (a >= 1e12 || a < 1e-6) return v.toExponential(6).replace(/\.?0+e/, 'e');
+    if (a >= 999999999999.5 || a < 1e-6) return v.toExponential(6).replace(/\.?0+e/, 'e'); /* 999,999,999,999.9 must not round up to a 13-digit plain number */
     const s = v.toLocaleString('en-US', { maximumFractionDigits: a >= 100 ? 4 : 8 });
     return s;
   }

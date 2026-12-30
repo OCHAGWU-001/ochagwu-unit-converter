@@ -36,15 +36,15 @@ OCHAGWU Unit Converter Premium app is also listed on Microsoft Store.
 ## Run / test
 Open `index.html` in any browser, or:
 ```bash
-node tests/test_converter.js   # 21 tests
+node tests/test_converter.js   # 23 tests
 node tests/test_rates.js       # 48 checks: rates parsing/maths/search/gap
-node tests/test_premium.js     # 35 checks
+node tests/test_premium.js     # 37 checks
 node tests/test_seasonal.js    # 18 tests
 node tests/live_smoke.js       # live sources (network, no keys)
 ```
 
 ## Android / Play Store readiness
-- Package `com.isaac.ochagwuunitconverter`, v1.3 (versionCode 4).
+- Package `com.isaac.ochagwuunitconverter`, v1.5 (versionCode 6).
 - targetSdk 36 (Android 16, current Play floor for new submissions),
   minSdk 24, adaptive icon (foreground/background/monochrome),
   INTERNET + ACCESS_NETWORK_STATE permissions only (for live rates),
@@ -62,6 +62,17 @@ Original code and artwork by Isaac Ochagwu Ijachi. Unit factors are standard
 SI/imperial definitions. Exchange rates: ExchangeRate-API, Frankfurter,
 Binance market data, Bybit P2P indicator (see in-app attribution).
 No third-party libraries or assets.
+
+## Version 1.5 — Ads auto-load on open (28 December 2026)
+
+Free-version banner (AdsJumbo App ID `1nlg368vxu2a`, MG Ads fallback units)
+now requests automatically when the app opens, including first launch — the
+old "Allow ads" click gate, first-launch block and 4-second delay are removed,
+and the slot sits visibly under the header. Premium and an active Pro Pass
+load no ads. Supersedes the prepared-but-unsubmitted v1.4 package; submit
+v1.5 (MSIX 1.5.0.0 / APK versionCode 6) instead. See `STORE-UPDATE-v1.5.md`.
+
+What's new: "Bug fixes. Free-version ads now load automatically when the app opens; Premium removes ads and unlocks 200-entry history, favourites and CSV export. Live exchange and crypto rates with offline saved rates."
 
 ## Version 1.2 — Live rates, Nigeria card, Crypto (24 December 2026)
 

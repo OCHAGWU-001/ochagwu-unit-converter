@@ -285,7 +285,7 @@
   };
 
   function getCategory(id) {
-    const c = CATEGORIES[id];
+    const c = Object.prototype.hasOwnProperty.call(CATEGORIES, id) ? CATEGORIES[id] : null; /* '__proto__' is not a category */
     if (!c) throw new Error('Unknown category: ' + id);
     return c;
   }
@@ -294,7 +294,8 @@
 
   function convert(categoryId, value, fromId, toId, customRates) {
     const cat = getCategory(categoryId);
-    const from = cat.units[fromId], to = cat.units[toId];
+    const from = Object.prototype.hasOwnProperty.call(cat.units, fromId) ? cat.units[fromId] : null;
+    const to = Object.prototype.hasOwnProperty.call(cat.units, toId) ? cat.units[toId] : null;
     if (!from) throw new Error('Unknown unit: ' + fromId);
     if (!to) throw new Error('Unknown unit: ' + toId);
     const v = Number(value);
@@ -428,7 +429,7 @@
   // Fold accents so plain typing finds accented names: "colon" -> Colón,
   // "sao tome" -> São Tomé, "cordoba" -> Córdoba, "krona" -> Króna.
   function foldSearch(s) {
-    return String(s || '').trim().toLowerCase()
+    return String(s || '').slice(0, 100).trim().toLowerCase() /* cap search input length */
       .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   }
   function searchCurrencies(query) {

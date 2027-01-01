@@ -44,4 +44,9 @@ t(() => { // formatNumber promotes at the trillion rounding boundary
   assert.ok(C.formatNumber(999999999999.9).includes('e'), C.formatNumber(999999999999.9));
   assert.strictEqual(C.formatNumber(1500), '1,500');
 });
+t(() => { // prototype keys are not categories/units (1 Jan 2027)
+  assert.throws(() => C.convert('__proto__', 1, 'm', 'km'));
+  assert.throws(() => C.convert('length', 1, 'constructor', 'km'));
+  assert.ok(Array.isArray(C.searchCurrencies('x'.repeat(5000))));
+});
 console.log(`All ${n} tests passed.`);

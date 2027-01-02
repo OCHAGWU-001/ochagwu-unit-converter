@@ -349,10 +349,16 @@
   // Merge: ExchangeRate-API wins, Frankfurter fills gaps; keep per-code source.
   function mergeFiatRates(er, frank) {
     const rates = { USD: 1 }, sources = { USD: 'base' }, dates = {};
-    if (frank) Object.entries(frank.rates).forEach(([c, r]) => {
-      rates[c] = r; sources[c] = frank.source; if (frank.dates && frank.dates[c]) dates[c] = frank.dates[c];
+    // Only known currency codes with positive finite rates may merge: a
+    // corrupt '__proto__' key would set the table's prototype, and a
+    // negative/NaN rate must never override a good one.
+    const take = (src, source, srcDates) => Object.entries((src && src.rates) || {}).forEach(([c, r]) => {
+      const v = positiveRate(r);
+      if (!v || !Object.prototype.hasOwnProperty.call(CURRENCY_BY_CODE, c)) return;
+      rates[c] = v; sources[c] = source; if (srcDates && srcDates[c]) dates[c] = srcDates[c];
     });
-    if (er) Object.entries(er.rates).forEach(([c, r]) => { rates[c] = r; sources[c] = er.source; });
+    if (frank) take(frank, frank.source, frank.dates);
+    if (er) take(er, er.source, null);
     return { rates, sources, dates };
   }
   function fiatCoverage(rates) {

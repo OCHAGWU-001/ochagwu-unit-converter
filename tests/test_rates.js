@@ -92,4 +92,13 @@ t(() => assert.strictEqual(C.formatNumber(0), '0'));
 t(() => assert.ok(C.formatNumber(1e9).includes('1,000,000,000')));
 t(() => assert.ok(!C.formatNumber(0.0001).includes('e')));
 
+// mergeFiatRates hardening (2 Jan 2027): corrupt entries cannot merge
+t(() => {
+  const bad = JSON.parse('{"__proto__":{"polluted":1},"NGN":-5,"EUR":"x","GBP":0.8}');
+  const m = C.mergeFiatRates({ rates: bad, source: 'bad' }, null);
+  assert.strictEqual({}.polluted, undefined);
+  assert.strictEqual(m.rates.NGN, undefined);
+  assert.strictEqual(m.rates.EUR, undefined);
+  assert.strictEqual(m.rates.GBP, 0.8);
+});
 console.log(`rates tests: ALL PASS (${n} checks)`);
